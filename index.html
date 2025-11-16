@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFID Time Tracking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="title">Company name XYZ</h1>
+    <h1 class="title">Multi Pass Employee Management System</h1>
+
+    <!-- ====================================================== -->
+    <!-- EMPLOYEE INPUT SECTION (NEW) -->
+    <!-- ====================================================== -->
+
+    <div class="rfid-box">
+        <h2>Employee Information</h2>
+
+        <div class="employee-inputs">
+            <input type="text" id="empNameInput" placeholder="Employee Name">
+            <input type="text" id="empPhoneInput" placeholder="Phone Number">
+            <input type="text" id="empPostInput" placeholder="Employee Post">
+        </div>
+
+        <h2>RFID Scanner</h2>
+        <div class="scan-group">
+            <input type="text" id="rfidInput" placeholder="Enter RFID Card ID">
+            <button onclick="scanCard()">Scan</button>
+        </div>
+
+        <div class="employee-info" id="employeeInfo">
+            <h3>Employee Details</h3>
+            <p><strong>Name:</strong> <span id="empName">-</span></p>
+            <p><strong>Phone:</strong> <span id="empPhone">-</span></p>
+            <p><strong>Post:</strong> <span id="empPost">-</span></p>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- GATE ENTRY / EXIT SECTION (NEW) -->
+    <!-- ====================================================== -->
+
+    <div class="rfid-box">
+        <h2>Gate Entry & Exit</h2>
+
+        <div class="gate-section">
+            <button onclick="gateEntry()">Gate Entry</button>
+            <p><strong>Entry Time:</strong> <span id="gateEntryTime">--:--:--</span></p>
+        </div>
+
+        <div class="gate-section">
+            <button onclick="gateExit()">Gate Exit</button>
+            <p><strong>Exit Time:</strong> <span id="gateExitTime">--:--:--</span></p>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- OLD HTML CODE (LOCATIONS + CHECK IN/OUT + SUMMARY) -->
+    <!-- ====================================================== -->
+
+    <div class="location-grid">
+
+        <div class="location-card" id="location1">
+            <h3>Canteen</h3>
+            <p>Status: <span class="status" id="status1">Available</span></p>
+            <p>Entry: <span id="entry1">--:--:--</span></p>
+            <p>Exit: <span id="exit1">--:--:--</span></p>
+            <p>Time: <span id="timer1">00:00:00</span></p>
+            <button class="in" onclick="checkIn(1)">Check-In</button>
+            <button class="out" onclick="checkOut(1)" disabled>Check-Out</button>
+        </div>
+
+        <div class="location-card" id="location2">
+            <h3>Personal Desk</h3>
+            <p>Status: <span class="status" id="status2">Available</span></p>
+            <p>Entry: <span id="entry2">--:--:--</span></p>
+            <p>Exit: <span id="exit2">--:--:--</span></p>
+            <p>Time: <span id="timer2">00:00:00</span></p>
+            <button class="in" onclick="checkIn(2)">Check-In</button>
+            <button class="out" onclick="checkOut(2)" disabled>Check-Out</button>
+        </div>
+
+        <div class="location-card" id="location3">
+            <h3>Boss Cabin</h3>
+            <p>Status: <span class="status" id="status3">Available</span></p>
+            <p>Entry: <span id="entry3">--:--:--</span></p>
+            <p>Exit: <span id="exit3">--:--:--</span></p>
+            <p>Time: <span id="timer3">00:00:00</span></p>
+            <button class="in" onclick="checkIn(3)">Check-In</button>
+            <button class="out" onclick="checkOut(3)" disabled>Check-Out</button>
+        </div>
+
+        <div class="location-card" id="location4">
+            <h3>Parking</h3>
+            <p>Status: <span class="status" id="status4">Available</span></p>
+            <p>Entry: <span id="entry4">--:--:--</span></p>
+            <p>Exit: <span id="exit4">--:--:--</span></p>
+            <p>Time: <span id="timer4">00:00:00</span></p>
+            <button class="in" onclick="checkIn(4)">Check-In</button>
+            <button class="out" onclick="checkOut(4)" disabled>Check-Out</button>
+        </div>
+
+        <div class="location-card" id="location5">
+            <h3>Library</h3>
+            <p>Status: <span class="status" id="status5">Available</span></p>
+            <p>Entry: <span id="entry5">--:--:--</span></p>
+            <p>Exit: <span id="exit5">--:--:--</span></p>
+            <p>Time: <span id="timer5">00:00:00</span></p>
+            <button class="in" onclick="checkIn(5)">Check-In</button>
+            <button class="out" onclick="checkOut(5)" disabled>Check-Out</button>
+        </div>
+
+        <div class="location-card" id="location6">
+            <h3>Conference Room</h3>
+            <p>Status: <span class="status" id="status6">Available</span></p>
+            <p>Entry: <span id="entry6">--:--:--</span></p>
+            <p>Exit: <span id="exit6">--:--:--</span></p>
+            <p>Time: <span id="timer6">00:00:00</span></p>
+            <button class="in" onclick="checkIn(6)">Check-In</button>
+            <button class="out" onclick="checkOut(6)" disabled>Check-Out</button>
+        </div>
+
+    </div>
+
+    <div class="summary-box">
+        <h2>Today Summary</h2>
+        <p><strong>Total Locations Visited:</strong> <span id="totalLocations">0</span></p>
+        <p><strong>Total Time:</strong> <span id="totalTime">00:00:00</span></p>
+        <p><strong>Current Location:</strong> <span id="currentLocation">--</span></p>
+        <p><strong>Total Sessions:</strong> <span id="totalSessions">0</span></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
